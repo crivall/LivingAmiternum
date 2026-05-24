@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">LivingLab</string>
+    <string name="app_test">APP TEST</string>
+    <string name="start">Start</string>
+    <string name="punti">Punti</string>
+    <string name="luoghi_inseriti">Luoghi inseriti</string>
+    <string name="fotocamera">Fotocamera</string>
+    <string name="ar">AR</string>
+    <string name="refresh">Refresh</string>
+</resources>

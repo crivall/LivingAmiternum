@@ -1,0 +1,77 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.apptest"
+        minSdk 24
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+        manifestPlaceholders = [
+                apiKeyar: project.findProperty("API_KEY_ar") ?: "",
+                apiKeygeo: project.findProperty("API_KEY_geo") ?: ""
+        ]
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    android {
+        useLibrary 'org.apache.http.legacy'
+    }
+}
+
+dependencies {
+
+    //implementation "com.gorisse.thomas.sceneform:sceneform:1.21.0"
+    implementation "com.google.ar:core:1.41.0"
+    //implementation ('com.google.ar.sceneform.ux:sceneform-ux:1.17.1')
+    implementation ('com.google.ar.sceneform.ux:sceneform-ux:1.17.1'){
+        exclude group: 'com.google.ar.core'
+    }
+    implementation 'com.google.ar.sceneform:core:1.17.1'
+
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    implementation 'androidx.fragment:fragment:1.6.2'
+    implementation 'androidx.navigation:navigation-fragment:2.7.7'
+    implementation 'androidx.navigation:navigation-ui:2.7.7'
+
+    implementation 'com.android.volley:volley:1.2.1'
+
+    implementation 'androidx.room:room-runtime:2.6.1'
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+
+    implementation 'com.google.android.gms:play-services-location:21.1.0'
+    implementation 'com.google.android.gms:play-services-auth:21.0.0'
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
+
+
+    implementation 'com.google.maps.android:maps-utils-ktx:5.0.0'
+
+    //TEST
+    implementation 'de.javagl:obj:0.2.1'
+
+
+
+
+}
